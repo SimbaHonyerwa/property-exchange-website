@@ -480,7 +480,23 @@ body{overflow-x:hidden}
 
 /* Property Exchange update: searchable location suggestions and visible branded watermark */
 body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url("assets/property-exchange-watermark.png") no-repeat 88% 55%/min(48vw,560px) auto;opacity:.10}
-body>*{position:relative;z-index:1}
+body>*:not(.virtual-tour):not(.modal-backdrop):not(.brand-intro):not(.compare-drawer):not(.toast){position:relative;z-index:1}
+/* Keep fixed interface layers fixed above the page watermark and content. */
+.virtual-tour{position:fixed!important;inset:0!important;z-index:10000!important}
+.modal-backdrop{position:fixed!important;z-index:50!important}
+.brand-intro{position:fixed!important;z-index:9999!important}
+.compare-drawer{position:fixed!important;z-index:60!important}
+.toast{position:fixed!important;z-index:80!important}
+.virtual-tour.coming-soon .tour-toolbar,.virtual-tour.coming-soon .tour-disclaimer{display:none}
+.virtual-tour.coming-soon .tour-viewer-wrap{background:#101a3b}
+.virtual-tour.coming-soon .tour-viewer{display:flex;align-items:center;justify-content:center}
+.tour-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 22px;color:#fff;background:linear-gradient(135deg,#101a3b,#17256f);overflow:hidden}
+.tour-fallback:before{content:"";position:absolute;inset:0;background:url("assets/property-exchange-watermark.png") center/ min(54vw,520px) auto no-repeat;opacity:.20;pointer-events:none}
+.tour-fallback h2,.tour-fallback p{position:relative;z-index:1;max-width:640px}
+.tour-fallback h2{font:800 clamp(25px,4vw,42px)/1.15 Manrope;color:#ffe500;margin:0 0 14px}
+.tour-fallback p{font-size:14px;line-height:1.8;color:#f0f3ff;margin:0}
+.tour-hotspot-hint{position:absolute;right:18px;bottom:18px;z-index:5;padding:9px 12px;border-radius:8px;background:#07112bd9;color:#e3e9f8;font-size:10px;pointer-events:none}
+@media(max-width:600px){.tour-fallback{padding:22px 18px}.tour-fallback p{font-size:12px}.tour-hotspot-hint{right:10px;bottom:10px}}
 .location-autocomplete{position:relative;width:100%}.location-autocomplete input{display:block;width:100%;padding:0;border:0;outline:0;background:transparent;color:#202842;font-weight:700;font-size:13px}
 .location-suggestions{position:absolute;top:calc(100% + 14px);left:-12px;right:-12px;z-index:40;background:#fff;border:1px solid #e3e6ef;border-radius:10px;box-shadow:0 16px 36px #101a3425;max-height:290px;overflow:auto;padding:6px}
 .location-suggestions[hidden]{display:none}.location-option{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:0;background:#fff;padding:10px 11px;border-radius:7px;cursor:pointer;color:#202842;font-size:12px}.location-option:hover,.location-option[aria-selected="true"]{background:#f3f5fb}.location-option strong{font-weight:800}.location-option small{display:block;color:#81889a;font-size:10px;white-space:nowrap}.location-availability{display:block;min-height:12px;margin-top:2px;color:#777f91;font-size:9px;font-weight:600}.location-field{position:relative}.hero-slide{background-position:center 52%}
@@ -642,33 +658,84 @@ body>*{position:relative;z-index:1}
 <script>
 const properties = [{"id":"glenorah","reference":"PE-001","title":"Glenorah House For Sale","price":58000,"currency":"USD","status":"Sale","type":"House","location":"Glenorah, Harare","beds":4,"baths":null,"area":"Not stated","building":"150 m² building","description":"Immaculate tiled four-bedroom house with carport, walled and gated. Title deeds available and mortgage accepted.","amenities":["Walled and gated","Title deeds available","150 m² building"],"tag":"For sale","image":"assets/properties/glenorah/01-59256439-92c0-4e39-90d3-7ab6dfe2a550_thumbnail695.png","gallery":["assets/properties/glenorah/01-59256439-92c0-4e39-90d3-7ab6dfe2a550_thumbnail695.png"]},{"id":"redcliff","reference":"PE-002","title":"Redcliff Turnoff Commercial Stand","price":220000,"currency":"USD","status":"Sale","type":"Commercial land","location":"Redcliff Turnoff, Zimbabwe","beds":null,"baths":null,"area":"2.23 hectares","building":null,"description":"Commercial land in a strategic position along the Bulawayo–Harare Highway, measuring 2.23 hectares. The listing describes the land as suitable for cluster houses, a service station, garage or motel. Price is negotiable.","amenities":["Potential for cluster houses","Service station","Garage","Motel"],"tag":"Investment","image":"assets/properties/redcliff/01-poppp.png","gallery":["assets/properties/redcliff/01-poppp.png"]},{"id":"know-phase-3","reference":"PE-003","title":"Knowe Phase 3","price":40000,"currency":"USD","status":"Sale","type":"Stand with house","location":"Knowe Phase 3, Norton","beds":3,"baths":null,"area":"3,020 m² stand","building":"250 m² building (as shown in source listing)","description":"Norton, Knowe Phase 3 along Bulawayo Road. Stand measuring 3,020 m² with a three-bedroom structure and fruit trees. Accommodation comprises an open-plan kitchen and lounge-cum-dining area, separate toilet and shower. Red soils. Cession but ready for deeds.","amenities":["Fruit trees","Walled on 2 sides","Open-plan kitchen","Lounge-cum-dining","Red soils","Separate toilet and shower","Cession but ready for deeds","250 m² building (as shown in source listing)"],"tag":"For sale","image":"assets/properties/know-phase-3/01-p.png","gallery":["assets/properties/know-phase-3/01-p.png"]},{"id":"nyabira","reference":"PE-004","title":"Nyabira Luna Estates Stands","price":35000,"currency":"USD","status":"Sale","type":"Stand","location":"Luna Estates, Nyabira","beds":null,"baths":null,"area":"1,200 m² stands","building":null,"description":"Nyabira Luna Estates stands measuring 1,200 m², with tarred roads, drains and cession as described in the supplied listing information.","amenities":["Developer cession","Tarred roads","Drainage","Sewer piping","Water piping"],"tag":"Land","image":"assets/properties/nyabira/01-IMG_3207-scaled.jpeg","gallery":["assets/properties/nyabira/01-IMG_3207-scaled.jpeg","assets/properties/nyabira/02-IMG_3213-scaled.jpeg","assets/properties/nyabira/03-IMG_3215-scaled.jpeg","assets/properties/nyabira/04-IMG_3216-scaled.jpeg","assets/properties/nyabira/05-IMG_3217-scaled.jpeg"]},{"id":"tynwald","reference":"PE-005","title":"Tynwald, Falcon Park","price":110000,"currency":"USD","status":"Sale","type":"House","location":"Falcon Park, Tynwald, Harare","beds":4,"baths":null,"area":"232 sqft (source listing)","building":null,"description":"Finish this gem to your taste. Four bedrooms, tiled, walled but not yet gated. Deeds.","amenities":["1 garage","Walled","Roofed","Tiled","Deeds"],"tag":"For sale","image":"assets/properties/tynwald/01-IMG_0699-scaled.jpeg","gallery":["assets/properties/tynwald/01-IMG_0699-scaled.jpeg","assets/properties/tynwald/02-IMG_0707-scaled.jpeg","assets/properties/tynwald/03-IMG_0709.jpeg","assets/properties/tynwald/04-IMG_3174-scaled-1-.jpeg"]},{"id":"zimre-park","reference":"PE-006","title":"Zimre Park","price":80000,"currency":"USD","status":"Sale","type":"House","location":"Zimre Park, Harare","beds":4,"baths":null,"area":"600 sqft (source listing)","building":null,"description":"Four-bedroom house with main ensuite and fitted kitchen. Walled and gated. Deeds.","amenities":["Walled and gated","5,000-litre water tank","Main ensuite","Fitted kitchen","Deeds"],"tag":"For sale","image":"assets/properties/zimre-park/01-IMG_2556-scaled.jpeg","gallery":["assets/properties/zimre-park/01-IMG_2556-scaled.jpeg","assets/properties/zimre-park/02-IMG_3137-scaled.jpeg","assets/properties/zimre-park/03-IMG_3139-scaled.jpeg","assets/properties/zimre-park/04-IMG_3140-scaled-1-.jpeg","assets/properties/zimre-park/06-IMG_3141.jpeg"]},{"id":"adylinn","reference":"PE-007","title":"Adylinn Flatlet — Wing to Let","price":500,"currency":"USD","status":"To let","type":"Flatlet","location":"Adylinn, Harare","beds":3,"baths":2,"area":"100 sqft (source listing)","building":null,"description":"Three-bedroom flatlet wing to let with ensuite, lounge and kitchen, walled and gated. The house has two totally separated wings and the other wing is occupied.","amenities":["Carport","Walled and gated","Ensuite","Lounge and kitchen","Separate wing; the other wing is occupied"],"tag":"To let","image":"assets/properties/adylinn/01-PHOTO-2026-03-02-11-52-42.jpeg","gallery":["assets/properties/adylinn/01-PHOTO-2026-03-02-11-52-42.jpeg","assets/properties/adylinn/02-PHOTO-2026-03-02-11-52-43-2.jpeg","assets/properties/adylinn/03-PHOTO-2026-03-02-11-52-43-3.jpeg","assets/properties/adylinn/04-PHOTO-2026-03-02-11-52-43-4.jpeg","assets/properties/adylinn/05-PHOTO-2026-03-02-11-52-43-5-1-.jpeg","assets/properties/adylinn/07-PHOTO-2026-03-02-11-52-43-6.jpeg","assets/properties/adylinn/08-PHOTO-2026-03-02-11-52-43-7.jpeg","assets/properties/adylinn/09-PHOTO-2026-03-02-11-52-43-8.jpeg","assets/properties/adylinn/10-PHOTO-2026-03-02-11-52-43-9.jpeg","assets/properties/adylinn/11-PHOTO-2026-03-02-11-52-43.jpeg"]},{"id":"360-demo","reference":"PE-DEMO-008","title":"360° Virtual Tour Demonstration Home","price":0,"currency":"USD","status":"Demo","type":"Virtual tour demo","location":"Demonstration only — not a real listing","beds":4,"baths":3,"area":"Demonstration","building":null,"description":"A demonstration listing created to show how Property Exchange 360° virtual tours will work. This is not a real property for sale or rent. The sample panoramic scenes are illustrative reference imagery and do not depict this demonstration home.","amenities":["Interactive exterior sample panorama","Interior sample panoramas","Switch between sample viewing positions","Full-screen virtual tour with close button"],"tag":"360° TOUR DEMO","image":"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85","gallery":["https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85","https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85"],"demo":true}];
 
-// 360° tour demonstration. Real listings show a clear "coming soon" state until their own panoramas are supplied.
-const tourSamples={
- exterior:[{id:'yard',title:'Outdoor sample panorama',panorama:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/360%C2%B0photo.jpg/3840px-360%C2%B0photo.jpg',author:'Dennis Sylvester Hurd',license:'CC BY 2.0',source:'https://commons.wikimedia.org/wiki/File:360%C2%B0photo.jpg'}],
- interior:[{id:'room-a',title:'Interior sample · Room A',panorama:'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Small_empty_house_%E2%80%93_Panorama_%28Greg_Zaal_via_Poly_Haven%29.jpg/3840px-Small_empty_house_%E2%80%93_Panorama_%28Greg_Zaal_via_Poly_Haven%29.jpg',author:'Greg Zaal via Poly Haven',license:'CC0',source:'https://commons.wikimedia.org/wiki/File:Small_empty_house_%E2%80%93_Panorama_(Greg_Zaal_via_Poly_Haven).jpg'}, {id:'room-b',title:'Interior sample · Room B',panorama:'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/360_panorama_-_Room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh_2.jpg/3840px-360_panorama_-_Room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh_2.jpg',author:'Aleksey Chalabyan (Xelgen)',license:'CC BY-SA 4.0',source:'https://commons.wikimedia.org/wiki/File:360_panorama_-_Room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh_2.jpg'}]
+// 360° demonstration tour. These are genuine equirectangular panoramas,
+// connected as a simple room-to-room walkthrough (not a photorealistic 3D model).
+const tourSceneData={
+ exterior:{id:'exterior',kind:'exterior',title:'Exterior · Garden view',panorama:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/360%C2%B0photo.jpg/3840px-360%C2%B0photo.jpg',hotSpots:[{pitch:-2,yaw:12,type:'scene',text:'Enter the home · Lounge',sceneId:'room-a'}]},
+ 'room-a':{id:'room-a',kind:'interior',title:'Interior · Lounge',panorama:'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Small_empty_house_%E2%80%93_Panorama_%28Greg_Zaal_via_Poly_Haven%29.jpg/3840px-Small_empty_house_%E2%80%93_Panorama_%28Greg_Zaal_via_Poly_Haven%29.jpg',hotSpots:[{pitch:-1,yaw:38,type:'scene',text:'Continue to the next room',sceneId:'room-b'},{pitch:-2,yaw:205,type:'scene',text:'Return to exterior',sceneId:'exterior'}]},
+ 'room-b':{id:'room-b',kind:'interior',title:'Interior · Room 2',panorama:'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/360_panorama_-_Room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh_2.jpg/3840px-360_panorama_-_Room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh_2.jpg',hotSpots:[{pitch:-1,yaw:220,type:'scene',text:'Back to lounge',sceneId:'room-a'},{pitch:-2,yaw:20,type:'scene',text:'Go outside',sceneId:'exterior'}]}
 };
-let tourViewer=null,tourKind='exterior',tourSceneIndex=0,tourReturnFocus=null;
+let tourViewer=null,tourKind='exterior',tourCurrentScene='exterior',tourReturnFocus=null;
+function tourScenesForKind(kind){return Object.values(tourSceneData).filter(scene=>scene.kind===kind)}
+function renderTourSceneButtons(){
+ const sceneBox=document.getElementById('tourScenes');
+ sceneBox.innerHTML=tourScenesForKind(tourKind).map(scene=>`<button type="button" class="tour-scene ${scene.id===tourCurrentScene?'active':''}" data-tour-scene="${scene.id}">${scene.title}</button>`).join('');
+ document.querySelectorAll('[data-tour-kind]').forEach(button=>button.classList.toggle('active',button.dataset.tourKind===tourKind));
+ const scene=tourSceneData[tourCurrentScene];
+ document.getElementById('tourCaption').textContent=scene.title+' · Drag to look around · Use the labelled hotspots to move between spaces';
+}
 function open360Tour(propertyId){
- const p=properties.find(x=>x.id===propertyId);if(!p)return;
- const overlay=document.getElementById('virtualTour');tourReturnFocus=document.activeElement;overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
- if(!p.demo){document.getElementById('tourViewer').innerHTML='<div class="tour-fallback"><h2>360° tour coming soon</h2><p>A 360° tour has not yet been uploaded for this property. The button is ready for the property\'s own exterior and interior panoramas.</p></div>';document.getElementById('tourLoading').style.display='none';document.getElementById('tourDisclaimer').textContent='This listing is awaiting its own 360° photographs.';document.getElementById('tourScenes').innerHTML='';document.querySelectorAll('[data-tour-kind]').forEach(b=>b.classList.remove('active'));return;}
- document.getElementById('tourDisclaimer').textContent='Demonstration only — sample panoramas from public reference imagery. They are not photographs of a Property Exchange property.';
- tourKind='exterior';tourSceneIndex=0;document.querySelectorAll('[data-tour-kind]').forEach(b=>b.classList.toggle('active',b.dataset.tourKind==='exterior'));loadTourScene();
+ const property=properties.find(item=>item.id===propertyId);if(!property)return;
+ const overlay=document.getElementById('virtualTour');
+ tourReturnFocus=document.activeElement;
+ overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ const viewerBox=document.getElementById('tourViewer');
+ const loading=document.getElementById('tourLoading');
+ if(tourViewer){try{tourViewer.destroy()}catch(error){}tourViewer=null}
+ viewerBox.innerHTML='';loading.style.display='none';
+ if(!property.demo){
+  overlay.classList.add('coming-soon');
+  document.getElementById('tourDisclaimer').textContent='';
+  document.getElementById('tourScenes').innerHTML='';
+  document.getElementById('tourCaption').textContent='';
+  document.querySelectorAll('[data-tour-kind]').forEach(button=>button.classList.remove('active'));
+  viewerBox.innerHTML='<div class="tour-fallback"><h2>360° VIRTUAL TOUR COMING SOON</h2><p>A virtual tour for this property will be available here as soon as its 360° photographs have been captured.</p></div>';
+  return;
+ }
+ overlay.classList.remove('coming-soon');
+ document.getElementById('tourDisclaimer').textContent='DEMONSTRATION ONLY — public sample panoramas, not a Property Exchange property or 3D model. Exterior: Dennis Sylvester Hurd (CC BY 2.0); interior: Greg Zaal / Poly Haven (CC0) and Aleksey Chalabyan (CC BY-SA 4.0). Source links and details are in the README.';
+ tourKind='exterior';tourCurrentScene='exterior';renderTourSceneButtons();
+ if(!window.pannellum){
+  loading.style.display='grid';loading.textContent='The 360° viewer could not load. Please check your internet connection and reload the page.';return;
+ }
+ loading.style.display='grid';loading.textContent='Loading immersive 360° demonstration…';
+ const scenes={};
+ Object.values(tourSceneData).forEach(scene=>{scenes[scene.id]={title:scene.title,type:'equirectangular',panorama:scene.panorama,hotSpots:scene.hotSpots}});
+ try{
+  tourViewer=window.pannellum.viewer('tourViewer',{
+   default:{firstScene:'exterior',sceneFadeDuration:900,autoLoad:true},
+   autoLoad:true,showControls:true,showZoomCtrl:true,showFullscreenCtrl:false,
+   mouseZoom:true,draggable:true,keyboardZoom:true,compass:false,
+   hfov:100,minHfov:55,maxHfov:120,autoRotate:-0.4,
+   orientationOnByDefault:false,hotSpotDebug:false,scenes
+  });
+  tourViewer.on('load',()=>{loading.style.display='none';});
+  tourViewer.on('scenechange',sceneId=>{
+   tourCurrentScene=sceneId;tourKind=tourSceneData[sceneId]?.kind||'exterior';renderTourSceneButtons();
+  });
+  tourViewer.on('error',()=>{loading.style.display='grid';loading.textContent='This sample panorama could not be loaded. Please check your connection and try again.';});
+ }catch(error){loading.style.display='grid';loading.textContent='Unable to start the 360° viewer. Please reload the page.';}
 }
-function loadTourScene(){
- const scenes=tourSamples[tourKind],scene=scenes[tourSceneIndex];if(!scene)return;
- const sceneBox=document.getElementById('tourScenes');sceneBox.innerHTML=scenes.map((x,i)=>`<button type="button" class="tour-scene ${i===tourSceneIndex?'active':''}" data-tour-scene="${i}">${x.title}</button>`).join('');
- document.getElementById('tourCaption').textContent=scene.title+' · Drag to look around · Pinch or scroll to zoom';
- document.getElementById('tourLoading').style.display='grid';document.getElementById('tourLoading').textContent='Loading 360° panorama…';
- const box=document.getElementById('tourViewer');box.innerHTML='';
- if(tourViewer){try{tourViewer.destroy();}catch(e){}tourViewer=null;}
- if(!window.pannellum){document.getElementById('tourLoading').innerHTML='The 360° viewer library could not load. Check your internet connection and reload the page.';return;}
- try{tourViewer=pannellum.viewer('tourViewer',{type:'equirectangular',panorama:scene.panorama,autoLoad:true,showControls:true,showZoomCtrl:true,showFullscreenCtrl:false,mouseZoom:true,draggable:true,keyboardZoom:true,compass:false,autoRotate:0,orientationOnByDefault:false});
- tourViewer.on('load',()=>{document.getElementById('tourLoading').style.display='none';});tourViewer.on('error',()=>{document.getElementById('tourLoading').innerHTML='This sample panorama could not be loaded. Please check your internet connection.';});
- }catch(e){document.getElementById('tourLoading').textContent='Unable to start the 360° viewer. Please reload the page.';}
+function loadTourScene(sceneId){
+ const scene=tourSceneData[sceneId];if(!scene||!tourViewer)return;
+ tourCurrentScene=sceneId;tourKind=scene.kind;renderTourSceneButtons();
+ try{tourViewer.loadScene(sceneId)}catch(error){console.error('Unable to change tour scene',error)}
 }
-function close360Tour(){const overlay=document.getElementById('virtualTour');overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow=document.getElementById('propertyModal').classList.contains('open')?'hidden':'';if(tourViewer){try{tourViewer.destroy();}catch(e){}tourViewer=null;}document.getElementById('tourViewer').innerHTML='';if(tourReturnFocus&&tourReturnFocus.focus)tourReturnFocus.focus();}
-document.addEventListener('click',e=>{const btn=e.target.closest('[data-open-360]');if(btn){e.preventDefault();open360Tour(btn.dataset.open360);return;}const kind=e.target.closest('[data-tour-kind]');if(kind){tourKind=kind.dataset.tourKind;tourSceneIndex=0;document.querySelectorAll('[data-tour-kind]').forEach(b=>b.classList.toggle('active',b===kind));loadTourScene();return;}const scene=e.target.closest('[data-tour-scene]');if(scene){tourSceneIndex=Number(scene.dataset.tourScene)||0;loadTourScene();}});
+function close360Tour(){
+ const overlay=document.getElementById('virtualTour');overlay.classList.remove('open','coming-soon');overlay.setAttribute('aria-hidden','true');
+ document.body.style.overflow=document.getElementById('propertyModal').classList.contains('open')?'hidden':'';
+ if(tourViewer){try{tourViewer.destroy()}catch(error){}tourViewer=null}
+ document.getElementById('tourViewer').innerHTML='';
+ if(tourReturnFocus&&tourReturnFocus.focus)tourReturnFocus.focus();
+}
+document.addEventListener('click',event=>{
+ const openButton=event.target.closest('[data-open-360]');
+ if(openButton){event.preventDefault();open360Tour(openButton.dataset.open360);return}
+ const kindButton=event.target.closest('[data-tour-kind]');
+ if(kindButton&&tourViewer){tourKind=kindButton.dataset.tourKind;const firstScene=tourScenesForKind(tourKind)[0];if(firstScene)loadTourScene(firstScene.id);return}
+ const sceneButton=event.target.closest('[data-tour-scene]');
+ if(sceneButton&&tourViewer){loadTourScene(sceneButton.dataset.tourScene);return}
+});
 document.getElementById('tourClose').addEventListener('click',close360Tour);
 
 const $=s=>document.querySelector(s); const grid=$("#propertyGrid"); let activeStatus="all"; let compareIds=[]; let toastTimer;
@@ -716,7 +783,7 @@ function openProperty(id){
  <h3 class="detail-section-title">Description</h3><p>${p.description}</p>
  ${p.amenities&&p.amenities.length?`<h3 class="detail-section-title">Features & amenities</h3><ul class="amenity-list">${p.amenities.map(item=>`<li>${item}</li>`).join("")}</ul>`:""}
  <p style="font-size:10px;color:#9298a6">Property details are transcribed from the information supplied with the photographs. Any value not stated in that source is shown as “Not stated”. Please confirm current price, availability, measurements and legal details with the agent.</p>
- <section class="tour-callout"><div><span class="tour-kicker">IMMERSIVE PROPERTY VIEWING</span><h3>Explore this property in 360°</h3><p>${p.demo?"Try the interactive demonstration tour with sample exterior and interior panoramas.":"A 360° virtual tour can be added to this listing when the property panoramas are ready."}</p></div><button type="button" class="button button-yellow" data-open-360="${p.id}">360° View <b>↗</b></button></section>
+ <section class="tour-callout"><div><span class="tour-kicker">IMMERSIVE PROPERTY VIEWING</span><h3>Explore this property in 360°</h3><p>${p.demo?"Explore sample 360° exterior and interior panoramas, with clickable transitions between viewing positions.":"A 360° virtual tour can be added to this listing when the property panoramas are ready."}</p></div><button type="button" class="button button-yellow" data-open-360="${p.id}">360° View <b>↗</b></button></section>
  ${p.demo?'<p class="legal-note">This is a demonstration entry, not a property currently offered for sale or rent. Enquiry and mortgage functions are intentionally disabled for this sample.</p>':`<h3 class="detail-section-title">Mortgage calculator</h3>
  <div class="mortgage-calculator" data-mortgage="${p.id}"><div class="mortgage-fields">
  <label>Property price (${p.currency})<input type="number" min="0" step="0.01" data-mortgage-price value="${p.price}"></label>
